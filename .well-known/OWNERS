@@ -1,0 +1,11 @@
+# Published Apple association files copied here at build time from
+# .templates/apple-app-site-association/. Other files in this directory stay
+# with the root owners.
+#
+# Format: https://github.com/metropolis-io/code-owners
+per_file:
+  - pattern:
+      - 'apple-app-site-association'
+      - 'apple-developer-merchantid-domain-association'
+    owners:
+      - '@metropolis-io/metropolis-ios'

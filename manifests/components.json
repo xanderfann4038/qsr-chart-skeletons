@@ -1,0 +1,286 @@
+{
+  "v": 0,
+  "components": {
+    "ui-charts-qsr-chartskeleton": {
+      "id": "ui-charts-qsr-chartskeleton",
+      "name": "ChartSkeleton",
+      "path": "./src/components-ui/charts/chart-skeleton.stories.tsx",
+      "jsDocTags": {},
+      "description": "Pulsing placeholder shaped like the chart that is loading.",
+      "reactDocgen": {
+        "description": "Pulsing placeholder shaped like the chart that is loading.",
+        "methods": [],
+        "displayName": "ChartSkeleton",
+        "definedInFile": "/Users/xanderfann/Downloads/web/src/components-ui/charts/chart-skeleton.tsx",
+        "actualName": "ChartSkeleton",
+        "exportName": "ChartSkeleton",
+        "props": {
+          "data-testid": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'chart-skeleton'",
+              "computed": false
+            }
+          },
+          "height": {
+            "required": false,
+            "tsType": {
+              "name": "number"
+            },
+            "description": "Plot height in px, matching the chart it stands in for.",
+            "defaultValue": {
+              "value": "240",
+              "computed": false
+            }
+          },
+          "map": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "object",
+              "raw": "{\n  regions: Pick<ChoroplethRegion, 'id' | 'points'>[];\n  viewBox: { height: number; width: number };\n}",
+              "signature": {
+                "properties": [
+                  {
+                    "key": "regions",
+                    "value": {
+                      "name": "Array",
+                      "elements": [
+                        {
+                          "name": "Pick",
+                          "elements": [
+                            {
+                              "name": "ChoroplethRegion"
+                            },
+                            {
+                              "name": "union",
+                              "raw": "'id' | 'points'",
+                              "elements": [
+                                {
+                                  "name": "literal",
+                                  "value": "'id'"
+                                },
+                                {
+                                  "name": "literal",
+                                  "value": "'points'"
+                                }
+                              ]
+                            }
+                          ],
+                          "raw": "Pick<ChoroplethRegion, 'id' | 'points'>"
+                        }
+                      ],
+                      "raw": "Pick<ChoroplethRegion, 'id' | 'points'>[]",
+                      "required": true
+                    }
+                  },
+                  {
+                    "key": "viewBox",
+                    "value": {
+                      "name": "signature",
+                      "type": "object",
+                      "raw": "{ height: number; width: number }",
+                      "signature": {
+                        "properties": [
+                          {
+                            "key": "height",
+                            "value": {
+                              "name": "number",
+                              "required": true
+                            }
+                          },
+                          {
+                            "key": "width",
+                            "value": {
+                              "name": "number",
+                              "required": true
+                            }
+                          }
+                        ]
+                      },
+                      "required": true
+                    }
+                  }
+                ]
+              }
+            },
+            "description": "Outlines for the `map` shape, in the choropleth's coordinate space."
+          },
+          "shape": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'bars' | 'columns' | 'heatmap' | 'line' | 'map' | 'table'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'bars'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'columns'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'heatmap'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'line'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'map'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'table'"
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'columns'",
+              "computed": false
+            }
+          },
+          "table": {
+            "required": false,
+            "tsType": {
+              "name": "ChartSkeletonTable"
+            },
+            "description": "Columns for the `table` shape; pass the loaded table's own spec so the columns line up."
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "ui-charts-qsr-chartskeleton--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => <ChartSkeleton height={240} shape=\"columns\" />;"
+        },
+        {
+          "id": "ui-charts-qsr-chartskeleton--table",
+          "name": "Table",
+          "snippet": "const Table = () => <ChartSkeleton height={320} shape=\"table\" />;",
+          "description": "Pulsing columns that match a chart table."
+        },
+        {
+          "id": "ui-charts-qsr-chartskeleton--map",
+          "name": "Map",
+          "snippet": "const Map = () => <ChartSkeleton\n    height={520}\n    shape=\"map\"\n    map={buildStoreOutlineLayout(zctaSanAntonio as ZipFeatures, [\n      {\n        name: 'Store',\n        siteId: 1n,\n        coordinates: { latitude: 29.4241, longitude: -98.4936 },\n      },\n    ])} />;",
+          "description": "Pulsing zip outlines, the placeholder drawn before customer demographics load.",
+          "warning": "Incomplete snippet: `ZipFeatures` could not be resolved statically."
+        },
+        {
+          "id": "ui-charts-qsr-chartskeleton--loading-cards",
+          "name": "Loading Cards",
+          "snippet": "const LoadingCards = () => (\n  <Grid gap=\"6\" templateColumns=\"repeat(2, 1fr)\">\n    <ChartCard\n      data-testid=\"loading-columns\"\n      legend={legend}\n      loading\n      subtitle=\"Cars served per hour\"\n      title=\"Volume vs. speed\"\n    >\n      {null}\n    </ChartCard>\n    <ChartCard\n      data-testid=\"loading-line\"\n      legend={legend}\n      loading\n      skeleton={<ChartSkeleton shape=\"line\" />}\n      title=\"Average service time over time\"\n    >\n      {null}\n    </ChartCard>\n    <ChartCard\n      data-testid=\"loading-bars\"\n      loading\n      skeleton={<ChartSkeleton shape=\"bars\" />}\n      title=\"Top stores by volume\"\n    >\n      {null}\n    </ChartCard>\n    <ChartCard\n      data-testid=\"loading-heatmap\"\n      loading\n      skeleton={<ChartSkeleton shape=\"heatmap\" />}\n      title=\"Repeat share by daypart\"\n    >\n      {null}\n    </ChartCard>\n  </Grid>\n);"
+        }
+      ],
+      "import": "import { Box, Grid } from '@chakra-ui/react';\nimport { ChartCard, ChartKey, ChartSkeleton } from '@m/components-ui';\nimport { buildStoreOutlineLayout } from '../../apps/operator/app/(shell)/insights/_lib/zipMap';\nimport zctaSanAntonio from '../../apps/operator/app/(shell)/insights/_lib/geo/zctaSanAntonio.json';"
+    },
+    "ui-charts-qsr-chartcard": {
+      "id": "ui-charts-qsr-chartcard",
+      "name": "ChartCard",
+      "path": "./src/components-ui/charts/chart-card.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "ChartCard",
+        "definedInFile": "/Users/xanderfann/Downloads/web/src/components-ui/charts/chart-card.tsx",
+        "actualName": "ChartCard",
+        "exportName": "ChartCard",
+        "props": {
+          "actions": {
+            "required": false,
+            "tsType": {
+              "name": "ReactNode"
+            },
+            "description": ""
+          },
+          "children": {
+            "required": true,
+            "tsType": {
+              "name": "ReactNode"
+            },
+            "description": ""
+          },
+          "data-testid": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "legend": {
+            "required": false,
+            "tsType": {
+              "name": "ReactNode"
+            },
+            "description": ""
+          },
+          "loading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "Keeps the title and swaps the key and chart for pulsing placeholders.",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          },
+          "skeleton": {
+            "required": false,
+            "tsType": {
+              "name": "ReactNode"
+            },
+            "description": "Placeholder shown while `loading`; defaults to a column `ChartSkeleton`."
+          },
+          "subtitle": {
+            "required": false,
+            "tsType": {
+              "name": "ReactNode"
+            },
+            "description": ""
+          },
+          "title": {
+            "required": false,
+            "tsType": {
+              "name": "ReactNode"
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "ui-charts-qsr-chartcard--with-legend",
+          "name": "With Legend",
+          "snippet": "const WithLegend = () => <ChartCard\n    title=\"Chart title\"\n    subtitle=\"Supporting description for the metric shown below.\"\n    legend={(<ChartKey\n      items={[\n        { label: 'Volume', color: chartColors.orange },\n        { label: 'Avg service time', color: chartColors.violet, shape: 'line' },\n      ]}\n    />)}>(<Box alignItems=\"center\" bg=\"fill.surface\" display=\"flex\" h=\"160px\" justifyContent=\"center\">\n      <Text color=\"text.secondary\" variant=\"SmallBodyRegular\">\n        Chart content\n      </Text>\n    </Box>)</ChartCard>;"
+        },
+        {
+          "id": "ui-charts-qsr-chartcard--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => <ChartCard\n    title=\"Chart title\"\n    subtitle=\"Supporting description for the metric shown below.\"\n    legend={(<ChartKey\n      items={[\n        { label: 'Volume', color: chartColors.orange },\n        { label: 'Avg service time', color: chartColors.violet, shape: 'line' },\n      ]}\n    />)}\n    loading>(<Box alignItems=\"center\" bg=\"fill.surface\" display=\"flex\" h=\"160px\" justifyContent=\"center\">\n      <Text color=\"text.secondary\" variant=\"SmallBodyRegular\">\n        Chart content\n      </Text>\n    </Box>)</ChartCard>;"
+        },
+        {
+          "id": "ui-charts-qsr-chartcard--title-only",
+          "name": "Title Only",
+          "snippet": "const TitleOnly = () => <ChartCard title=\"Chart title\">(<Box alignItems=\"center\" bg=\"fill.surface\" display=\"flex\" h=\"120px\" justifyContent=\"center\">\n      <Text color=\"text.secondary\" variant=\"SmallBodyRegular\">\n        Chart content\n      </Text>\n    </Box>)</ChartCard>;"
+        }
+      ],
+      "import": "import { Box, Text } from '@chakra-ui/react';\nimport { ChartCard, ChartKey } from '@m/components-ui';\nimport { ChartKey } from './basics/chart-key';\nimport { chartColors } from './chart-theme';"
+    }
+  },
+  "meta": {
+    "docgen": "react-docgen",
+    "durationMs": 61
+  }
+}
